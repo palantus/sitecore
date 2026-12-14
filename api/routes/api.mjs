@@ -8,28 +8,12 @@ const { Router } = express;
 const route = Router();
 const apiDirectory = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const siteRoot = path.dirname(apiDirectory);
+let combinedSpecPromise;
 
 export default (app) => {
   app.get("/", async (req, res, next) => {
     try {
-      const spec = await loadSpec(path.join(apiDirectory, "spec.yaml"));
-      if (!spec.openapi || !spec.info || !spec.paths) {
-        throw new Error("Core api/spec.yaml must define openapi, info, and paths");
-      }
-
-      for (const mod of global.mods || []) {
-        const fragmentPath = path.join(siteRoot, "mods", mod.id, "api", "spec.yaml");
-        let fragment;
-        try {
-          fragment = await loadSpec(fragmentPath);
-        } catch (error) {
-          if (error.code === "ENOENT") continue;
-          throw error;
-        }
-        mergeFragment(spec, fragment, mod.id);
-      }
-
-      res.json(spec);
+      res.json(await getCombinedSpec());
     } catch (error) {
       next(error);
     }
@@ -37,6 +21,38 @@ export default (app) => {
 
   return route;
 };
+
+function getCombinedSpec() {
+  if (!combinedSpecPromise) {
+    combinedSpecPromise = buildCombinedSpec().catch(error => {
+      // Allow a later request to retry if a fragment is temporarily invalid.
+      combinedSpecPromise = null;
+      throw error;
+    });
+  }
+  return combinedSpecPromise;
+}
+
+async function buildCombinedSpec() {
+  const spec = await loadSpec(path.join(apiDirectory, "spec.yaml"));
+  if (!spec.openapi || !spec.info || !spec.paths) {
+    throw new Error("Core api/spec.yaml must define openapi, info, and paths");
+  }
+
+  for (const mod of global.mods || []) {
+    const fragmentPath = path.join(siteRoot, "mods", mod.id, "api", "spec.yaml");
+    let fragment;
+    try {
+      fragment = await loadSpec(fragmentPath);
+    } catch (error) {
+      if (error.code === "ENOENT") continue;
+      throw error;
+    }
+    mergeFragment(spec, fragment, mod.id);
+  }
+
+  return spec;
+}
 
 async function loadSpec(filePath) {
   const contents = await fs.readFile(filePath, "utf8");
