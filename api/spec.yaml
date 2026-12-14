@@ -1,0 +1,746 @@
+openapi: 3.0.3
+info:
+  title: SiteCore Core REST API
+  version: 1.0.0-draft
+  description: >-
+    Core SiteCore REST API, based on handlers in api/routes. Loaded module
+    fragments from mods/<id>/api/spec.yaml are merged at runtime. The API prefix
+    is configurable (default /api). Payload schemas are intentionally
+    broad where handlers return model toObj() values or dynamic entity data.
+servers:
+  - url: /api
+security:
+  - bearerAuth: []
+paths:
+  /clientconfig:
+    get:
+      tags: [Discovery]
+      security: []
+      responses:
+        '200': {description: Client configuration}
+  /auth/login:
+    get:
+      tags: [Authentication]
+      security: []
+      responses:
+        '302': {description: Redirect to identity provider}
+    post:
+      tags: [Authentication]
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, password]
+              properties:
+                username: {type: string}
+                password: {type: string, format: password}
+      responses:
+        '200': {description: Login result; successful response includes token}
+  /auth/redirect:
+    get:
+      tags: [Authentication]
+      security: []
+      responses:
+        '200': {description: Login completion}
+        '302': {description: Redirect after login}
+  /auth/logout:
+    get:
+      tags: [Authentication]
+      security: []
+      responses:
+        '200': {description: Success}
+  /auth/refresh-token:
+    get:
+      tags: [Authentication]
+      responses:
+        '200': {description: New token or null}
+  /me:
+    get:
+      tags: [Users]
+      responses:
+        '200': {description: Current user's profile}
+  /me/setup:
+    get:
+      tags: [Users]
+      responses:
+        '200': {description: Current user's setup properties}
+    patch:
+      tags: [Users]
+      requestBody:
+        content:
+          application/json:
+            schema: {type: object, additionalProperties: true}
+      responses:
+        '200': {description: Updated}
+  /me/token:
+    get:
+      tags: [Users]
+      responses:
+        '200': {description: Temporary token}
+  /me/changepass:
+    post:
+      tags: [Users]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [newPass, existingPass]
+              properties:
+                newPass: {type: string, format: password}
+                existingPass: {type: string, format: password}
+      responses:
+        '200': {description: Changed}
+        '501': {description: Password rejected}
+  /user:
+    get:
+      tags: [Users]
+      responses:
+        '200': {description: Active users}
+    post:
+      tags: [Users]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, name]
+              properties:
+                id: {type: string}
+                name: {type: string}
+                roles: {type: array, items: {type: string}}
+      responses:
+        '200': {description: Created}
+  /user/list:
+    get:
+      tags: [Users]
+      responses:
+        '200': {description: User identifiers and names}
+  /user/counters:
+    get:
+      tags: [Users]
+      responses:
+        '200': {description: Current-user counters}
+  /user/{id}:
+    parameters:
+      - {$ref: '#/components/parameters/id'}
+    get:
+      tags: [Users]
+      responses:
+        '200': {description: User summary}
+        '404': {description: Not found}
+    patch:
+      tags: [Users]
+      requestBody:
+        content:
+          application/json:
+            schema: {type: object, additionalProperties: true}
+      responses:
+        '200': {description: Updated}
+    delete:
+      tags: [Users]
+      responses:
+        '200': {description: Deleted}
+  /user/{id}/full:
+    get:
+      tags: [Users]
+      parameters:
+        - {$ref: '#/components/parameters/id'}
+      responses:
+        '200': {description: Full user object and permissions}
+  /user/{id}/assignToMSAccount:
+    post:
+      tags: [Users]
+      parameters:
+        - {$ref: '#/components/parameters/id'}
+      requestBody:
+        content:
+          application/json:
+            schema: {type: object, additionalProperties: true}
+      responses:
+        '200': {description: Assigned}
+  /user/{id}/change-id:
+    post:
+      tags: [Users]
+      parameters:
+        - {$ref: '#/components/parameters/id'}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [newId]
+              properties:
+                newId: {type: string}
+      responses:
+        '200': {description: Changed}
+  /user/{id}/reset-password:
+    post:
+      tags: [Users]
+      parameters:
+        - {$ref: '#/components/parameters/id'}
+      responses:
+        '200': {description: User details with generated password}
+  /user/{id}/roles:
+    post:
+      tags: [Authorization]
+      parameters:
+        - {$ref: '#/components/parameters/id'}
+      requestBody:
+        content:
+          application/json:
+            schema: {type: object, required: [id], properties: {id: {type: string}}}
+      responses:
+        '200': {description: Role assigned}
+  /user/{id}/roles/{role}:
+    delete:
+      tags: [Authorization]
+      parameters:
+        - {$ref: '#/components/parameters/id'}
+        - {in: path, name: role, required: true, schema: {type: string}}
+      responses:
+        '200': {description: Role removed}
+  /msuser:
+    post:
+      tags: [Users]
+      responses:
+        '200': {description: Created}
+  /msuser/{email}:
+    parameters:
+      - {in: path, name: email, required: true, schema: {type: string}}
+    patch:
+      tags: [Users]
+      responses:
+        '200': {description: Updated}
+    delete:
+      tags: [Users]
+      responses:
+        '200': {description: Deleted}
+  /role:
+    get:
+      tags: [Authorization]
+      responses:
+        '200': {description: Role identifiers}
+    post:
+      tags: [Authorization]
+      responses:
+        '200': {description: Created or ensured}
+  /role/{id}:
+    parameters:
+      - {$ref: '#/components/parameters/id'}
+    get:
+      tags: [Authorization]
+      responses:
+        '200': {description: Role and permission identifiers}
+    delete:
+      tags: [Authorization]
+      responses:
+        '200': {description: Deleted}
+  /role/{id}/members:
+    get:
+      tags: [Authorization]
+      parameters:
+        - {$ref: '#/components/parameters/id'}
+      responses:
+        '200': {description: Role members}
+  /role/{id}/permissions:
+    post:
+      tags: [Authorization]
+      parameters:
+        - {$ref: '#/components/parameters/id'}
+      responses:
+        '200': {description: Permission assigned}
+  /role/{id}/permissions/{perm}:
+    delete:
+      tags: [Authorization]
+      parameters:
+        - {$ref: '#/components/parameters/id'}
+        - {in: path, name: perm, required: true, schema: {type: string}}
+      responses:
+        '200': {description: Permission removed}
+  /permission:
+    get:
+      tags: [Authorization]
+      responses:
+        '200': {description: Permission identifiers}
+  /notifications:
+    get:
+      tags: [Notifications]
+      responses:
+        '200': {description: Current-user notifications}
+    post:
+      tags: [Notifications]
+      requestBody:
+        content:
+          application/json:
+            schema: {type: object, required: [area, message], properties: {area: {type: string}, message: {type: string}, details: {}}}
+      responses:
+        '200': {description: Created}
+  /notifications/dismissall:
+    post:
+      tags: [Notifications]
+      responses:
+        '200': {description: Dismissed all current-user notifications}
+  /notifications/{id}/dismiss:
+    post:
+      tags: [Notifications]
+      parameters:
+        - {$ref: '#/components/parameters/id'}
+      responses:
+        '200': {description: Dismissed}
+  /acl/{type}/{id}:
+    parameters:
+      - {in: path, name: type, required: true, schema: {type: string}}
+      - {$ref: '#/components/parameters/id'}
+    get:
+      tags: [ACL]
+      responses:
+        '200': {description: ACL and caller-owned shares}
+    patch:
+      tags: [ACL]
+      requestBody:
+        content:
+          application/json:
+            schema: {type: object, properties: {acl: {type: string, maxLength: 100}, owner: {type: string}}}
+      responses:
+        '200': {description: Updated ACL}
+  /acl/{type}/default:
+    patch:
+      tags: [ACL]
+      parameters:
+        - {in: path, name: type, required: true, schema: {type: string}}
+      requestBody:
+        content:
+          application/json:
+            schema: {type: object, required: [acl], properties: {acl: {type: string, maxLength: 100}}}
+      responses:
+        '200': {description: Updated default ACL}
+  /acl/{type}/{id}/share:
+    parameters:
+      - {in: path, name: type, required: true, schema: {type: string}}
+      - {$ref: '#/components/parameters/id'}
+    get:
+      tags: [ACL]
+      responses:
+        '200': {description: Shares}
+    post:
+      tags: [ACL]
+      requestBody:
+        content:
+          application/json:
+            schema: {type: object, properties: {name: {type: string}, rights: {type: string}}}
+      responses:
+        '200': {description: Created share}
+  /acl/{type}/{id}/share/{share}:
+    parameters:
+      - {in: path, name: type, required: true, schema: {type: string}}
+      - {$ref: '#/components/parameters/id'}
+      - {in: path, name: share, required: true, schema: {type: string}}
+    patch:
+      tags: [ACL]
+      requestBody:
+        content:
+          application/json:
+            schema: {type: object, additionalProperties: true}
+      responses:
+        '200': {description: Updated share}
+    delete:
+      tags: [ACL]
+      responses:
+        '200': {description: Deleted share}
+  /jobs:
+    get:
+      tags: [Jobs]
+      responses:
+        '200': {description: Available admin jobs}
+  /jobs/{id}/run:
+    post:
+      tags: [Jobs]
+      parameters:
+        - {$ref: '#/components/parameters/id'}
+      responses:
+        '200': {description: Job execution result}
+  /system/log:
+    get:
+      tags: [System]
+      responses:
+        '200': {description: Up to 500 latest log entries}
+  /system/log/{area}:
+    get:
+      tags: [System]
+      parameters:
+        - {in: path, name: area, required: true, schema: {type: string}}
+      responses:
+        '200': {description: Up to 500 entries for area}
+  /system/logareas:
+    get:
+      tags: [System]
+      responses:
+        '200': {description: Log area identifiers}
+  /system/log/clear:
+    post:
+      tags: [System]
+      responses:
+        '200': {description: Cleared}
+  /system/db/query:
+    get:
+      tags: [System]
+      parameters:
+        - {in: query, name: q, required: true, schema: {type: string}}
+      responses:
+        '200': {description: Entity-store query result}
+  /system/setup:
+    get:
+      tags: [System]
+      responses:
+        '200': {description: Setup object}
+    patch:
+      tags: [System]
+      requestBody:
+        content:
+          application/json:
+            schema: {type: object, additionalProperties: true}
+      responses:
+        '200': {description: Updated}
+  /system/database/download/data:
+    get:
+      tags: [System]
+      responses:
+        '200': {description: Data archive, content: {application/zip: {schema: {type: string, format: binary}}}}
+    post:
+      tags: [System]
+      requestBody:
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ArchiveOptions'}
+      responses:
+        '200': {description: Data archive, content: {application/zip: {schema: {type: string, format: binary}}}}
+  /system/database/download/full:
+    get:
+      tags: [System]
+      responses:
+        '200': {description: Full storage archive, content: {application/zip: {schema: {type: string, format: binary}}}}
+    post:
+      tags: [System]
+      requestBody:
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ArchiveOptions'}
+      responses:
+        '200': {description: Full storage archive, content: {application/zip: {schema: {type: string, format: binary}}}}
+  /system/restart:
+    post:
+      tags: [System]
+      responses:
+        '200': {description: Restart initiated}
+  /system/update-check:
+    post:
+      tags: [System]
+      responses:
+        '200': {description: Update availability}
+  /system/update:
+    post:
+      tags: [System]
+      responses:
+        '200': {description: Update completed}
+  /system/active-users:
+    get:
+      tags: [System]
+      responses:
+        '200': {description: Active users}
+  /system/apikeys:
+    get:
+      tags: [System]
+      responses:
+        '200': {description: API keys}
+    post:
+      tags: [System]
+      requestBody:
+        content:
+          application/json:
+            schema: {type: object, required: [name, key, userId], properties: {name: {type: string}, key: {type: string}, userId: {type: string}, daily: {type: boolean}, federation: {type: boolean}, identifier: {type: string, nullable: true}}}
+      responses:
+        '200': {description: Created}
+  /system/apikeys/{id}:
+    parameters:
+      - {$ref: '#/components/parameters/id'}
+    get:
+      tags: [System]
+      responses:
+        '200': {description: API key}
+        '404': {description: Not found}
+    patch:
+      tags: [System]
+      requestBody:
+        content:
+          application/json:
+            schema: {type: object, additionalProperties: true}
+      responses:
+        '200': {description: Updated}
+    delete:
+      tags: [System]
+      responses:
+        '200': {description: Deleted}
+  /system/apikeys/{id}/role/{role}:
+    patch:
+      tags: [System]
+      parameters:
+        - {$ref: '#/components/parameters/id'}
+        - {in: path, name: role, required: true, schema: {type: string}}
+      requestBody:
+        content:
+          application/json:
+            schema: {type: object, properties: {enabled: {type: boolean}}}
+      responses:
+        '200': {description: Updated roles}
+  /system/apikeys/{id}/daily:
+    get:
+      tags: [System]
+      parameters:
+        - {$ref: '#/components/parameters/id'}
+      responses:
+        '200': {description: Daily token}
+  /system/datatypes:
+    get:
+      tags: [System]
+      responses:
+        '200': {description: Registered data types}
+  /system/datatypes/{id}:
+    get:
+      tags: [System]
+      parameters:
+        - {$ref: '#/components/parameters/id'}
+      responses:
+        '200': {description: Data type}
+        '401': {description: Unknown data type}
+  /system/ip:
+    get:
+      tags: [System]
+      responses:
+        '200': {description: Request IP address}
+  /system/debug:
+    get:
+      tags: [System]
+      responses:
+        '200': {description: Server timestamp}
+  /system/identity:
+    get:
+      tags: [Discovery]
+      security: []
+      responses:
+        '200': {description: Instance identity and feature configuration}
+  /system/mods:
+    get:
+      tags: [Modules]
+      responses:
+        '200': {description: Module records}
+  /system/mods/update-check:
+    post:
+      tags: [Modules]
+      responses:
+        '200': {description: Update check}
+  /system/mods/refresh-available:
+    post:
+      tags: [Modules]
+      responses:
+        '200': {description: Available modules refreshed}
+  /system/mods/installed:
+    get:
+      tags: [Modules]
+      responses:
+        '200': {description: Installed modules}
+  /system/mod/{id}:
+    parameters:
+      - {$ref: '#/components/parameters/id'}
+    get:
+      tags: [Modules]
+      responses:
+        '200': {description: Module details}
+    patch:
+      tags: [Modules]
+      requestBody:
+        content:
+          application/json:
+            schema: {type: object, properties: {enabled: {type: boolean}}}
+      responses:
+        '200': {description: Updated}
+  /system/mod/{id}/readme:
+    get:
+      tags: [Modules]
+      parameters:
+        - {$ref: '#/components/parameters/id'}
+      responses:
+        '200': {description: Module README}
+  /system/mod/{id}/package:
+    get:
+      tags: [Modules]
+      parameters:
+        - {$ref: '#/components/parameters/id'}
+      responses:
+        '200': {description: Module package metadata}
+  /system/mod/{id}/install:
+    post:
+      tags: [Modules]
+      parameters:
+        - {$ref: '#/components/parameters/id'}
+      responses:
+        '200': {description: Install result}
+  /system/mod/{id}/uninstall:
+    post:
+      tags: [Modules]
+      parameters:
+        - {$ref: '#/components/parameters/id'}
+      responses:
+        '200': {description: Uninstall result}
+  /system/mod/{id}/update:
+    post:
+      tags: [Modules]
+      parameters:
+        - {$ref: '#/components/parameters/id'}
+      responses:
+        '200': {description: Update result}
+  /system/menu:
+    get:
+      tags: [Menu]
+      responses:
+        '200': {description: Enabled menu items}
+    post:
+      tags: [Menu]
+      requestBody:
+        content:
+          application/json:
+            schema: {type: object, required: [title, path, target], properties: {title: {type: string}, path: {type: string}, target: {type: string}}}
+      responses:
+        '200': {description: Created menu item}
+  /system/menu/regen:
+    post:
+      tags: [Menu]
+      responses:
+        '200': {description: Menu regenerated}
+  /system/menu/reset:
+    post:
+      tags: [Menu]
+      responses:
+        '200': {description: Menu reset}
+  /system/menu/item/{id}:
+    parameters:
+      - {$ref: '#/components/parameters/id'}
+    get:
+      tags: [Menu]
+      responses:
+        '200': {description: Menu item}
+    patch:
+      tags: [Menu]
+      requestBody:
+        content:
+          application/json:
+            schema: {type: object, additionalProperties: true}
+      responses:
+        '200': {description: Updated}
+  /federation/remote:
+    get:
+      tags: [Federation]
+      responses:
+        '200': {description: Configured remotes}
+    post:
+      tags: [Federation]
+      requestBody:
+        content:
+          application/json:
+            schema: {type: object, required: [title], additionalProperties: true}
+      responses:
+        '200': {description: Created remote}
+  /federation/remote/test:
+    post:
+      tags: [Federation]
+      responses:
+        '200': {description: Remote configuration test result}
+  /federation/remote/{id}:
+    parameters:
+      - {$ref: '#/components/parameters/id'}
+    get:
+      tags: [Federation]
+      responses:
+        '200': {description: Remote details}
+    patch:
+      tags: [Federation]
+      requestBody:
+        content:
+          application/json:
+            schema: {type: object, additionalProperties: true}
+      responses:
+        '200': {description: Updated}
+    delete:
+      tags: [Federation]
+      responses:
+        '200': {description: Deleted}
+  /federation/remote/{id}/test:
+    post:
+      tags: [Federation]
+      parameters:
+        - {$ref: '#/components/parameters/id'}
+      responses:
+        '200': {description: Remote test result}
+  /federation/remote/{id}/refresh:
+    post:
+      tags: [Federation]
+      parameters:
+        - {$ref: '#/components/parameters/id'}
+      responses:
+        '200': {description: Refresh result}
+  /federation/setup:
+    get:
+      tags: [Federation]
+      responses:
+        '200': {description: Federation setup}
+    patch:
+      tags: [Federation]
+      responses:
+        '200': {description: Updated}
+  /federation/{fed}/login:
+    post:
+      tags: [Federation]
+      security: []
+      parameters:
+        - {in: path, name: fed, required: true, schema: {type: string}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, required: [username, password], properties: {username: {type: string}, password: {type: string, format: password}}}
+      responses:
+        '200': {description: Federated login result}
+  /federation/user/{user}/jwt:
+    get:
+      tags: [Federation]
+      parameters:
+        - {in: path, name: user, required: true, schema: {type: string}}
+      responses:
+        '200': {description: Federated token}
+  /graphql:
+    post:
+      tags: [GraphQL]
+      description: GraphQL endpoint; included for completeness, not part of the REST surface.
+      requestBody:
+        content:
+          application/json:
+            schema: {type: object, properties: {query: {type: string}, variables: {type: object}, operationName: {type: string}}}
+      responses:
+        '200': {description: GraphQL result}
+components:
+  securitySchemes:
+    bearerAuth: {type: http, scheme: bearer, bearerFormat: JWT}
+  parameters:
+    id: {in: path, name: id, required: true, schema: {type: string}}
+  schemas:
+    ArchiveOptions:
+      type: object
+      properties:
+        encrypt: {type: boolean}
+        password: {type: string, format: password}
+        includeDotEnv: {type: boolean}

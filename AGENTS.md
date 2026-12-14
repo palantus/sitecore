@@ -18,6 +18,8 @@ There is an opt-in shared stylesheet mechanism: `www/system/core.mjs` loads the 
 
 The API is in `api/`: REST route handlers are under `api/routes/`, and GraphQL schema/resolvers are organized under `api/graphql/` and `api/routes/graphql.mjs`. The two APIs do not necessarily expose identical functionality. Modules can add API handlers under `mods/<id>/api/`; inspect the module's entry point and the core route assembly before deciding where a change belongs.
 
+OpenAPI documentation is served as a combined spec by a `GET` to the API endpoint root (default `/api/`; the prefix may be configured). The core contract is `api/spec.yaml`; a module contributes its fragment in `mods/<id>/api/spec.yaml`. The runtime endpoint merges the core spec with fragments from loaded modules. Treat these YAML files as part of the API contract: whenever an API change adds, removes, or changes an externally observable route, method, parameter, request/response payload, authentication requirement, or relevant schema, update the matching core or module spec in the same change. Keep module paths and component names collision-free. Verify YAML validity and, when the server is available, check the combined endpoint so the served spec reflects the change.
+
 `models/` contains JavaScript model/class views of some database entities. Persistence is provided by the project’s `entitystorage` package (the in-memory, synchronous entity store described by the maintainer; its source is mirrored in `../entitystorage`). Do not assume database operations are asynchronous merely because surrounding server setup is asynchronous. Inspect the package/source and existing call sites before changing persistence behavior.
 
 Other notable areas: `services/` contains shared services, `loaders/` assembles server features and modules, `config/` contains configuration, and `tools/` contains project utilities.
@@ -29,6 +31,7 @@ Other notable areas: `services/` contains shared services, `loaders/` assembles 
 - Preserve the distinction between core and module behavior. For module work, inspect that module’s `package.json`, `routes.mjs`, `services.mjs`, `api/`, and `www/` as relevant, plus any declared `sitecore.dependencies`.
 - For browser changes, check both core and module assets for same-path collisions because they share a URL namespace.
 - For API changes, verify the intended REST and/or GraphQL surface explicitly; do not assume one implementation automatically provides the other.
+- Keep OpenAPI specs synchronized with API changes: edit `api/spec.yaml` for core endpoints or `mods/<id>/api/spec.yaml` for module endpoints, and verify the combined API-root spec when possible.
 - Treat the `entitystorage` API as synchronous and in-memory unless inspection of its implementation demonstrates otherwise. Follow established query/model patterns.
 - Do not commit, push, deploy, or modify the running test site unless the user asks.
 

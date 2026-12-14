@@ -1,0 +1,19 @@
+openapi: 3.0.3
+info:
+  title: Sample module API fragment
+  version: 1.0.0
+paths:
+  /sample:
+    get:
+      tags: [Sample]
+      summary: Return a sample greeting
+      responses:
+        '200':
+          description: Greeting response
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [message]
+                properties:
+                  message: {type: string}

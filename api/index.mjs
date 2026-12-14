@@ -10,6 +10,7 @@ import acl from "./routes/acl.mjs"
 import federation from "./routes/federation.mjs"
 import mod from "./routes/mod.mjs"
 import menu from "./routes/menu.mjs"
+import apiSpec from "./routes/api.mjs"
 import path from 'path';
 const { Router, Request, Response } = express;
 const route = Router();
@@ -45,6 +46,7 @@ export default async (app) => {
   system(router)
   mod(router)
   menu(router)
+  apiSpec(router)
 
   for(let {id : mod} of global.mods){
     if(!(await apiExists(`./mods/${mod}/api`))) {
