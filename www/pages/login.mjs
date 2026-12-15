@@ -10,37 +10,62 @@ const template = document.createElement('template');
 template.innerHTML = `
     <style>
       #container{
-        padding: 10px;
+        width: min(100% - 32px, 560px);
+        margin: clamp(24px, 8vh, 80px) auto;
+        padding: 32px;
+        border: 1px solid rgba(255,255,255,.09);
+        border-radius: 16px;
+        background: linear-gradient(145deg, rgba(28,33,36,.98), rgba(20,24,27,.98));
+        box-shadow: 0 18px 48px rgba(0,0,0,.24);
       }
+      h1 { margin-bottom: 10px; }
+      #container > div { color: var(--text-secondary); }
       #loginms-btn{
-        height: 50px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        min-height: 42px;
+        padding: 8px 12px;
+        color: #f3f5f6;
+        background: #1b2023;
+        border-color: rgba(255,255,255,.14);
         cursor:pointer;
       }
-      #loginms-btn:hover{
+      #loginms-btn:hover { background: #242a2e; }
+      .ms-mark {
+        display: grid;
+        grid-template-columns: repeat(2, 7px);
+        grid-template-rows: repeat(2, 7px);
+        gap: 2px;
       }
-      input{
-        margin-bottom: 5px;
-      }
+      .ms-mark span:nth-child(1) { background: #f25022; }
+      .ms-mark span:nth-child(2) { background: #7fba00; }
+      .ms-mark span:nth-child(3) { background: #00a4ef; }
+      .ms-mark span:nth-child(4) { background: #ffb900; }
       #flex{
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        align-items: start;
+        gap: 16px;
+        margin-top: 20px;
       }
       #flex div{
-        padding: 10px;
+        min-width: 0;
+        padding: 18px;
+        border: 1px solid rgba(255,255,255,.08);
+        border-radius: 11px;
+        background: rgba(255,255,255,.025);
       }
-      /*
-      #flex > div{
-        border: 1px solid gray;
-        border-radius: 5px;
-        box-shadow: 3px 3px 15px gray;
-      }
-      */
-      #flex > div > h3{text-decoration: underline;}
+      #flex > div > h3 { margin-bottom: 14px; font-size: 15px; text-decoration: none; }
       #mssignin{display: none;}
       #userpass input{
-        width: 220px;
+        width: 100%;
+        margin-bottom: 10px;
       }
+      #userpass button { margin: 4px 5px 0 0; }
+      #login-btn { background: var(--accent-color); border-color: var(--accent-color); }
       .hidden{display: none;}
     </style>
     <div id="container">
@@ -53,7 +78,7 @@ template.innerHTML = `
         <div id="flex">
           <div id="mssignin">
             <h3>Microsoft:</h3>
-            <img src="/img/mssignin.png" id="loginms-btn" alt="Click here to login using a Microsoft account"></img><br/>
+            <button type="button" class="styled" id="loginms-btn" aria-label="Sign in using a Microsoft account"><span class="ms-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span>Continue with Microsoft</span></button>
           </div>
           <div id="userpass">
             <h3>Username / password:</h3>

@@ -6,15 +6,42 @@ const template = document.createElement('template');
 template.innerHTML = `
     <style>
         h2{
-            padding-left: 5px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            padding: 0;
             cursor: pointer;
-            margin: 3px 0 0.5em 3px;
-            font-weight: 400;
+            margin: 0;
+            font-family: inherit;
+            font-size: var(--shell-title-size, 18px);
+            font-weight: var(--shell-title-weight, 600);
             line-height: 1.2;
+            letter-spacing: var(--shell-title-tracking, -0.02em);
             user-select: none;
         }
         #toggle{
-          margin-right: 10px;
+          display: inline-grid;
+          place-items: center;
+          width: 34px;
+          height: 34px;
+          flex: 0 0 34px;
+          margin: 0;
+          border: 1px solid rgba(255,255,255,.1);
+          border-radius: 9px;
+          color: #f3f5f6;
+          background: rgba(255,255,255,.045);
+          font-size: 17px;
+          transition: background 140ms ease, border-color 140ms ease;
+        }
+        #toggle:hover{
+          border-color: rgba(255,255,255,.2);
+          background: rgba(255,255,255,.09);
+        }
+        #text{
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
         }
     </style>
 

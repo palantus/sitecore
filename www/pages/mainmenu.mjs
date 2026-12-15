@@ -8,42 +8,47 @@ template.innerHTML = `
   <style>
     #container{
       line-height: 1.5;
+      padding: 14px 10px;
     }
 
     div.menu{
-        color: white;
-        padding: 5px;
-        padding-top: 10px;
-        padding-bottom: 10px;
-        transition: background 0.2s linear;
+        color: #b7c0c5;
+        padding: 9px 11px;
+        margin: 3px 0;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        transition: background 0.16s ease, color 0.16s ease;
         user-select: none;
         position: relative;
         cursor: pointer;
     }
 
     div.menu{
-        border-bottom: 1px solid var(--contrast-color-muted);
+        border: 0;
     }
     div.menu:first-child{
-        border-top: 1px solid var(--contrast-color-muted);
-    }
-
-    div.item[style*="display: block"] + div.menu{
-        border-top: 1px solid var(--contrast-color-muted);
+        border: 0;
     }
 
     div.menu:hover,div.item:hover{
-        background-color: var(--dark-hover-back);
+        color: #f3f5f6;
+        background-color: rgba(255,255,255,.055);
         cursor: pointer;
     }
 
     div.menu.selected{
-        background-color: var(--accent-color-transparent) !important;
+        color: #fff;
+        background-color: var(--accent-back) !important;
+        box-shadow: inset 2px 0 0 var(--accent-color);
     }
 
     div.item{
-        padding-top: 3px;
-        padding-bottom: 3px;
+        padding: 8px 10px;
+        margin: 2px 0 2px 8px;
+        border-radius: 7px;
+        color: #aab2b8;
+        font-size: 13px;
     }
 
     div.inaccessible{
@@ -74,11 +79,6 @@ template.innerHTML = `
 
     /* Items */
     div.item{
-            
-        color: white;
-        padding: 5px;
-        padding-top: 3px;
-        padding-bottom: 3px;
         
         /*transition: background 0.2s linear;*/
         user-select: none;
@@ -87,12 +87,15 @@ template.innerHTML = `
     }
 
     div.item:hover{
-        background-color: var(--dark-hover-back);
+        color: #f3f5f6;
+        background-color: rgba(255,255,255,.055);
         cursor: pointer;
     }
 
     div.item.selected{
+        color: #fff;
         background: var(--accent-back);
+        box-shadow: inset 2px 0 0 var(--accent-color);
     }
 
     div.item span {
@@ -101,8 +104,8 @@ template.innerHTML = `
         background-size: 1em 1em;
     }
     span.levelindicator{
-      border-left: 4px solid var(--accent-back);
-      margin-left: 1px;
+      border-left: 2px solid rgba(255,255,255,.16);
+      margin-left: 4px;
     }
     div.menu span.title:not(:first-child){
       padding-left: 5px;

@@ -10,38 +10,99 @@ let elementName = "topbar-notifications-component"
 const template = document.createElement('template');
 template.innerHTML = `
   <style>
-    img.noti{
-      filter: invert(1);
-      width: 22px;
-      top: 4px;
-      cursor: pointer;
+    :host{
+      display: block;
+      width: 36px;
+      height: 36px;
+      flex: 0 0 36px;
     }
-    img.noti:hover{
-      filter: invert(80%);
-    }
-
-    .counter{
-      width: 22px;
-      position: absolute;
-      cursor: pointer;
-      background: rgba(255, 0, 0, 0.7);
+    .icon-button{
+      appearance: none;
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border: 1px solid rgba(255,255,255,.1);
       border-radius: 10px;
-      text-align: center;
-      font-weight: bold;
-      font-size: 110%;
+      background: rgba(255,255,255,.055);
+      cursor: pointer;
+      transition: background 140ms ease, border-color 140ms ease;
+    }
+    .icon-button:hover{
+      border-color: rgba(255,255,255,.2);
+      background: rgba(255,255,255,.1);
+    }
+    .icon-button:focus-visible{outline:2px solid var(--accent-color-light);outline-offset:2px;}
+    .icon-button::after{
+      content:attr(data-tooltip);
+      position: absolute;
+      top: calc(100% + 7px);
+      right: 0;
+      z-index: 20;
+      padding: 5px 8px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      color: var(--text-primary);
+      background: var(--surface-raised);
+      box-shadow: 0 5px 16px rgba(0,0,0,.28);
+      font-size: 12px;
+      line-height: 1.2;
+      white-space: nowrap;
       pointer-events: none;
-      display: none;
-      z-index: 2;
-      margin-top: 4px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-2px);
+      transition: opacity 120ms ease, transform 120ms ease, visibility 120ms ease;
+    }
+    .icon-button:hover,.icon-button:focus-visible{z-index:10;}
+    .icon-button:hover::after,.icon-button:focus-visible::after{
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .icon-button svg{
+      display: block;
+      width: 20px;
+      height: 20px;
+      overflow: visible;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      color: var(--text-primary);
+    }
+    .icon-button.has-notifications svg{
+      color: var(--accent-color, #d83a43);
+      animation: notification-pulse 1.8s ease-in-out infinite;
+    }
+    .icon-button.has-notifications .bell-body{
+      fill: var(--accent-color, #d83a43);
+    }
+    @keyframes notification-pulse{
+      0%,100%{transform:scale(1);filter:drop-shadow(0 0 0 rgba(216,58,67,0));}
+      50%{transform:scale(1.1);filter:drop-shadow(0 0 4px rgba(216,58,67,.62));}
+    }
+    @media (prefers-reduced-motion: reduce){
+      .icon-button.has-notifications svg{animation:none;}
     }
 
     #container{
       position: relative;
+      display: block;
+      width: 36px;
+      height: 36px;
     }
   </style>
   <span id="container">
-    <span class="counter" id="noti-counter"></span>
-    <img class="noti" id="notifications-toggle" src="/img/bell.png" alt="Notifications" title="Notifications"/>
+    <button class="icon-button" id="notifications-toggle" type="button" aria-label="0 notifications" data-tooltip="0 notifications">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path class="bell-body" d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Z"></path>
+        <path class="bell-clapper" d="M10 21h4"></path>
+      </svg>
+    </button>
   </span>
 `;
 
@@ -74,13 +135,24 @@ class Element extends HTMLElement {
 
   async refreshCounters() {
     await ready;
-    if(!isSignedIn()) return;
+    if(!isSignedIn()) {
+      this.updateNotificationCount(0);
+      return;
+    }
     setTimeout(async () => {
       let counters = await api.get(`user/counters?page=${state().path}`, {cache: true, maxAge: 100})
       if (!counters) return;
-      this.shadowRoot.getElementById("noti-counter").style.display = counters.notifications < 1 ? "none" : "inline"
-      this.shadowRoot.getElementById("noti-counter").innerText = counters.notifications
+      this.updateNotificationCount(counters.notifications)
     }, 100)
+  }
+
+  updateNotificationCount(value) {
+    let count = Math.max(0, Number(value) || 0);
+    let label = `${count} notification${count === 1 ? "" : "s"}`;
+    let button = this.shadowRoot.getElementById("notifications-toggle");
+    button.setAttribute("aria-label", label);
+    button.dataset.tooltip = label;
+    button.classList.toggle("has-notifications", count > 0);
   }
 }
 
