@@ -43,6 +43,13 @@
     "yargs": "^15.4.1"
   },
   "devDependencies": {
-    "nodemon": "^2.0.11"
+    "nodemon": "^2.0.22"
+  },
+  "overrides": {
+    "nodemon": {
+      "simple-update-notifier": {
+        "semver": "7.8.6"
+      }
+    }
   }
 }
