@@ -32,7 +32,7 @@ body {
     'branding header header'
     'menu main right';
   grid-template-rows: 60px minmax(0, 1fr);
-  grid-template-columns: 248px minmax(0, 1fr) 320px;
+  grid-template-columns: 224px minmax(0, 1fr) 320px;
   gap: 0;
   width: 100vw;
   height: 100vh;
@@ -90,9 +90,9 @@ body {
 }
 
 #grid-container.rightvisible .right { display: block; }
-#grid-container.rightvisible:not(.mobile) { grid-template-columns: 248px minmax(0, 1fr) 320px; }
+#grid-container.rightvisible:not(.mobile) { grid-template-columns: 224px minmax(0, 1fr) 320px; }
 #grid-container.rightvisible.mobile { grid-template-columns: 200px minmax(0, 1fr) 0; }
-#grid-container:not(.rightvisible) { grid-template-columns: 248px minmax(0, 1fr) 0; }
+#grid-container:not(.rightvisible) { grid-template-columns: 224px minmax(0, 1fr) 0; }
 #grid-container.collapsed .nav { display: none; }
 #grid-container.collapsed #main { grid-column-start: 1; }
 #grid-container.rightvisible #main { grid-column-end: 3; }
@@ -103,9 +103,9 @@ body {
 #body-container::after { content: none; }
 
 @media (max-width: 900px) {
-  #grid-container { grid-template-columns: 220px minmax(0, 1fr) 280px; }
-  #grid-container.rightvisible:not(.mobile) { grid-template-columns: 220px minmax(0, 1fr) 280px; }
-  #grid-container:not(.rightvisible) { grid-template-columns: 220px minmax(0, 1fr) 0; }
+  #grid-container { grid-template-columns: 200px minmax(0, 1fr) 280px; }
+  #grid-container.rightvisible:not(.mobile) { grid-template-columns: 200px minmax(0, 1fr) 280px; }
+  #grid-container:not(.rightvisible) { grid-template-columns: 200px minmax(0, 1fr) 0; }
 }
 
 @media (max-width: 640px) {
@@ -126,7 +126,7 @@ body {
     top: 60px;
     bottom: 0;
     left: 0;
-    width: min(248px, 86vw);
+    width: min(224px, 86vw);
     border-right: 1px solid var(--border-subtle);
     box-shadow: 12px 0 28px rgba(0,0,0,.32);
   }
