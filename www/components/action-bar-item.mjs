@@ -4,14 +4,28 @@ let elementName = "action-bar-item"
 const template = document.createElement('template');
 template.innerHTML = `
     <style>
+      :host{
+        display: inline-flex;
+      }
       span.item{
-        display: inline-block;
-        margin: 0px;
-        padding: 3px 7px 2px 7px;
+        box-sizing: border-box;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 32px;
+        margin: 0;
+        padding: 5px 10px;
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-sm);
+        color: var(--text-secondary);
+        background: rgba(255, 255, 255, .035);
         cursor: pointer;
+        transition: color .15s ease, background-color .15s ease, border-color .15s ease;
       }
       span.item:hover{
-        background: var(--dark-back-hover)
+        color: var(--text-primary);
+        background: rgba(255, 255, 255, .075);
+        border-color: rgba(255, 255, 255, .16);
       }
 
       span.container{
@@ -19,7 +33,7 @@ template.innerHTML = `
       }
       span.container.disabled{
         pointer-events: none;
-        color: gray;
+        opacity: .5;
       }
     </style>
     <span class="container">

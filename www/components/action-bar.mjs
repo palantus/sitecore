@@ -2,16 +2,23 @@ let elementName = "action-bar"
 const template = document.createElement('template');
 template.innerHTML = `
     <style>
+        :host{
+            display: block;
+            margin: 0 10px 12px;
+        }
         .bar{
-            padding: 5px;
-            /*border-bottom: 1px solid rgba(0, 0, 0, 0.2);*/
-            content: " ";
-            display: flex; 
-            clear: both;
-            /*box-shadow: 0px 3px 3px rgba(0, 0, 0, 0.05);*/
-            /*position: fixed;*/
-            /*width: 100%;*/
-            background-color: var(--dark-back);
+            box-sizing: border-box;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            min-height: 46px;
+            padding: 6px 8px;
+            border: 1px solid var(--border-subtle);
+            border-left: 3px solid var(--accent-color);
+            border-radius: var(--radius-md);
+            background-color: rgba(21, 25, 28, .82);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, .12);
         }
     </style>
     <div class="bar">
