@@ -16,7 +16,6 @@ template.innerHTML = `
       width: 100%;
       height: 100%;
       background: rgba(5, 7, 9, 0.56);
-      backdrop-filter: blur(4px);
       z-index: 15;
       overflow: hidden;
     }
@@ -108,6 +107,7 @@ template.innerHTML = `
     :host(dialog-component.open) #container{
       transition: opacity 200ms;
       opacity: 1;
+      backdrop-filter: blur(4px);
     }
     :host(dialog-component:not(.open)) #container{
       opacity: 0;
