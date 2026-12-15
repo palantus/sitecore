@@ -9,7 +9,7 @@ import Toast from "../../components/toast.mjs"
 import {on, off} from "../../system/events.mjs"
 import { showDialog, confirmDialog } from "../../components/dialog.mjs";
 import { saveFileJSON } from "../../libs/file.mjs"
-import { siteTitle, stylesheets } from "../../system/core.mjs"
+import { siteTitle, stylesheets, setPageTitle } from "../../system/core.mjs"
 import { alertDialog } from "../../components/dialog.mjs"
 
 const template = document.createElement('template');
@@ -40,8 +40,6 @@ template.innerHTML = `
   </action-bar>
 
   <div id="container">
-    <h1>Main menu items</h1>
-
     <p>Tip: Delete a custom item by setting its position or title to empty.</p>
     <table>
         <thead>
@@ -77,6 +75,7 @@ class Element extends HTMLElement {
   constructor() {
     super();
 
+    setPageTitle("Main menu items")
     this.attachShadow({ mode: 'open' })
         .adoptedStyleSheets = [stylesheets.global, stylesheets.searchresults];
     this.shadowRoot.appendChild(template.content.cloneNode(true));

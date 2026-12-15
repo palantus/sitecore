@@ -7,10 +7,9 @@ import "../../components/field.mjs"
 import "../../components/field-edit.mjs"
 import "../../components/field-list.mjs"
 import {on, off, fire} from "../../system/events.mjs"
-import {state, goto} from "../../system/core.mjs"
+import {state, goto, setPageTitle, stylesheets} from "../../system/core.mjs"
 import {showDialog} from "../../components/dialog.mjs"
 import { alertDialog, confirmDialog } from "../../components/dialog.mjs"
-import { stylesheets} from "../../system/core.mjs"
 import {getUser} from "../../system/user.mjs"
 
 const template = document.createElement('template');
@@ -23,14 +22,6 @@ template.innerHTML = `
     field-list{
       width: 500px;
     }
-    h1{position: relative; margin-bottom: 20px;}
-    #user-id-container{
-      font-size: 10pt; 
-      color: gray; 
-      position: absolute;
-      left: 0px;
-      top: calc(100% - 5px);
-    }
     .hidden{display:none;}
   </style>  
 
@@ -42,8 +33,6 @@ template.innerHTML = `
   </action-bar>
 
   <div id="container">
-    <h1><span id="user-name"></span><span id="user-id-container"> (<span id="user-id"></span>)</span></h1>
-
     <field-list labels-pct="20">
       <field-edit type="text" label="Name" id="name"></field-edit>
       <field-edit type="text" label="Email" id="email"></field-edit>
@@ -98,6 +87,7 @@ class Element extends HTMLElement {
     this.resetPassword = this.resetPassword.bind(this)
     
     this.userId = /\/setup\/users\/([a-zA-Z0-9\-_@.]+)/.exec(state().path)[1]
+    setPageTitle(`User ${this.userId}`)
     this.shadowRoot.getElementById("msuser-btn").addEventListener("click", this.assignToMSUser)
     this.shadowRoot.getElementById("change-username-btn").addEventListener("click", this.changeUsername)
     this.shadowRoot.getElementById("delete-user-btn").addEventListener("click", this.deleteUser)
@@ -188,8 +178,7 @@ class Element extends HTMLElement {
     let isShowingMe = me.id == user.id;
     let isAdmin = me.permissions.includes("admin")
 
-    this.shadowRoot.getElementById("user-id").innerText = user.id;
-    this.shadowRoot.getElementById("user-name").innerText = user.name;
+    setPageTitle(user.name ? `${user.name} (${user.id})` : user.id)
     this.shadowRoot.getElementById("name").setAttribute("value", user.name);
     this.shadowRoot.getElementById("email").setAttribute("value", user.email||"");
     this.shadowRoot.getElementById("password").setAttribute("value", user.passwordSet ? "12345678" : "");

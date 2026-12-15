@@ -10,7 +10,7 @@ import "../../components/list-inline.mjs"
 import {on, off, fire} from "../../system/events.mjs"
 import {promptDialog, showDialog} from "../../components/dialog.mjs"
 import { alertDialog } from "../../components/dialog.mjs"
-import {getApiConfig, stylesheets} from "../../system/core.mjs"
+import {getApiConfig, stylesheets, setPageTitle} from "../../system/core.mjs"
 
 const template = document.createElement('template');
 template.innerHTML = `
@@ -33,8 +33,6 @@ template.innerHTML = `
   </action-bar>
 
   <div id="container">
-    <h1>My profile</h1>
-
     <field-list labels-pct="20">
       <field-edit type="text" label="Name" id="name" disabled></field-edit>
       <field-edit type="text" label="E-mail" id="email"></field-edit>
@@ -55,6 +53,7 @@ class Element extends HTMLElement {
   constructor() {
     super();
 
+    setPageTitle("My profile")
     this.attachShadow({ mode: 'open' })
         .adoptedStyleSheets = [stylesheets.global];
     this.shadowRoot.appendChild(template.content.cloneNode(true));

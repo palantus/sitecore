@@ -7,7 +7,7 @@ import "../../components/field-ref.mjs"
 import "../../components/field-edit.mjs"
 import Toast from "../../components/toast.mjs"
 import {on, off} from "../../system/events.mjs"
-import {goto, stylesheets} from "../../system/core.mjs"
+import {goto, stylesheets, setPageTitle} from "../../system/core.mjs"
 import { confirmDialog } from "../../components/dialog.mjs"
 import { restartServer } from "./setup.mjs"
 
@@ -37,8 +37,6 @@ template.innerHTML = `
   </action-bar>
 
   <div id="container">
-    <h1>Server mods</h1>
-
     <table>
         <thead>
             <tr>
@@ -61,6 +59,7 @@ class Element extends HTMLElement {
   constructor() {
     super();
 
+    setPageTitle("Server mods")
     this.attachShadow({ mode: 'open' })
         .adoptedStyleSheets = [stylesheets.global, stylesheets.searchresults];
     this.shadowRoot.appendChild(template.content.cloneNode(true));

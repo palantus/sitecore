@@ -1,4 +1,5 @@
 const elementName = 'sample-setup-page'
+import {setPageTitle} from "../system/core.mjs"
 
 const template = document.createElement('template');
 template.innerHTML = `
@@ -9,7 +10,6 @@ template.innerHTML = `
   </style>  
 
   <div id="container">
-    <h1>Sample setup page</h1>
   </div>
 `;
 
@@ -17,6 +17,7 @@ class Element extends HTMLElement {
   constructor() {
     super();
 
+    setPageTitle("Sample setup page")
     this.attachShadow({ mode: 'open' });
     this.shadowRoot.appendChild(template.content.cloneNode(true));
 

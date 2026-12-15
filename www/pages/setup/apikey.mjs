@@ -6,7 +6,7 @@ import "../../components/field-ref.mjs"
 import "../../components/field-edit.mjs"
 import "../../components/field-list.mjs"
 import "../../components/collapsible-card.mjs"
-import {state, stylesheets} from "../../system/core.mjs"
+import {state, stylesheets, setPageTitle} from "../../system/core.mjs"
 
 const template = document.createElement('template');
 template.innerHTML = `
@@ -46,7 +46,6 @@ template.innerHTML = `
   </style>
 
   <div id="container">
-    <h1>API key</h1>
     <field-list labels-pct="20">
       <field-edit type="text" label="Name" id="name"></field-edit>
       <field-ref label="User" id="user"></field-ref>
@@ -88,6 +87,7 @@ class Element extends HTMLElement {
   constructor() {
     super();
 
+    setPageTitle("API key")
     this.attachShadow({ mode: 'open' })
         .adoptedStyleSheets = [stylesheets.global, stylesheets.searchresults]
     this.shadowRoot.appendChild(template.content.cloneNode(true));

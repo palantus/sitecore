@@ -7,7 +7,7 @@ import "../../components/collapsible-card.mjs"
 import {on, off} from "../../system/events.mjs"
 import Toast from "../../components/toast.mjs"
 import { confirmDialog } from "../../components/dialog.mjs"
-import { stylesheets } from "../../system/core.mjs"
+import { stylesheets, setPageTitle } from "../../system/core.mjs"
 
 const template = document.createElement('template');
 template.innerHTML = `
@@ -35,8 +35,6 @@ template.innerHTML = `
   </style>  
 
   <div id="container">
-
-    <h1>System setup</h1>
 
     <collapsible-card open>
       <span slot="title">General</span>
@@ -90,6 +88,7 @@ class Element extends HTMLElement {
   constructor() {
     super();
 
+    setPageTitle("System setup")
     this.attachShadow({ mode: 'open' })
         .adoptedStyleSheets = [stylesheets.global];
     this.shadowRoot.appendChild(template.content.cloneNode(true));

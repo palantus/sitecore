@@ -1,6 +1,6 @@
 import { alertDialog, showDialog } from "../components/dialog.mjs";
 import api from "../system/api.mjs";
-import {goto, state, apiURL, siteTitle, ready, getApiConfig, mods, stylesheets} from "../system/core.mjs"
+import {goto, state, apiURL, siteTitle, ready, getApiConfig, mods, stylesheets, setPageTitle} from "../system/core.mjs"
 import { refreshStatus } from "../system/user.mjs";
 import Toast from "../components/toast.mjs"
 
@@ -14,7 +14,6 @@ template.innerHTML = `
         margin: 24px;
         padding: 0;
       }
-      h1 { margin-bottom: 10px; }
       #container > div { color: var(--text-secondary); }
       #loginms-btn{
         display: inline-flex;
@@ -76,8 +75,6 @@ template.innerHTML = `
       }
     </style>
     <div id="container">
-
-        <h1>Sign in to <span id="sitetitle"></span></h1>
 
         <div>You can sign in using the provided choice(s) below.</div>
         <br>
@@ -146,9 +143,9 @@ class IndexPage extends HTMLElement {
     this.shadowRoot.getElementById("username").value = localStorage.getItem("username") || ""
     this.shadowRoot.querySelector("form").addEventListener("submit", e => e.preventDefault());
 
-    this.shadowRoot.getElementById("sitetitle").innerText = siteTitle()
+    setPageTitle(`Sign in to ${siteTitle()}`)
     ready.then(() => {
-      this.shadowRoot.getElementById("sitetitle").innerText = siteTitle()
+      setPageTitle(`Sign in to ${siteTitle()}`)
       this.shadowRoot.getElementById("mssignin").style.display = getApiConfig().msSigninEnabled ? "block" : "none"
     })
 

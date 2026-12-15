@@ -1,20 +1,17 @@
 const elementName = 'error-404'
+import {setPageTitle} from "../system/core.mjs"
 
 const template = document.createElement('template');
 template.innerHTML = `
     <style>
-        h1{
-            color: red;
-            padding: 10px;
-        }
     </style>
-    <h1>404: Unknown page</h1>
 `;
 
 class Element extends HTMLElement {
   constructor() {
     super();
 
+    setPageTitle("404: Unknown page")
     this.attachShadow({ mode: 'open' });
     this.shadowRoot.appendChild(template.content.cloneNode(true));
   }

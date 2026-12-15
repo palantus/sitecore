@@ -4,7 +4,7 @@ import api from "../../system/api.mjs"
 import {on, off} from "../../system/events.mjs"
 import "../../components/field-ref.mjs"
 import { alertDialog } from "../../components/dialog.mjs"
-import { stylesheets } from "../../system/core.mjs"
+import { stylesheets, setPageTitle } from "../../system/core.mjs"
 
 const template = document.createElement('template');
 template.innerHTML = `
@@ -19,8 +19,6 @@ template.innerHTML = `
   </style>
 
   <div id="container">
-    <h1>System jobs</h1>
-
     <p>Jobs can be added to the folder "jobs" in your storage folder or as a file (if files mod is installed) with tag "system-job".</p>
     <p>Please remember to be VERY careful when running a file that you do not own and/or control.</p>
 
@@ -43,6 +41,7 @@ class Element extends HTMLElement {
   constructor() {
     super();
 
+    setPageTitle("System jobs")
     this.attachShadow({ mode: 'open' })
         .adoptedStyleSheets = [stylesheets.global, stylesheets.searchresults];
     this.shadowRoot.appendChild(template.content.cloneNode(true));

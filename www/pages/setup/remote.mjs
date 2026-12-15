@@ -7,7 +7,7 @@ import "../../components/field-edit.mjs"
 import "../../components/field-list.mjs"
 import "../../components/collapsible-card.mjs"
 import {on, off} from "../../system/events.mjs"
-import {state, stylesheets} from "../../system/core.mjs"
+import {state, stylesheets, setPageTitle} from "../../system/core.mjs"
 import { alertDialog } from "../../components/dialog.mjs"
 import { userPermissions } from "../../system/user.mjs"
 
@@ -23,14 +23,6 @@ template.innerHTML = `
       width: 500px;
       margin-bottom: 15px;
     }
-    h1{position: relative; margin-bottom: 20px;}
-    #user-id-container{
-      font-size: 10pt; 
-      color: gray; 
-      position: absolute;
-      left: 0px;
-      top: calc(100% - 5px);
-    }
     .hidden{display:none;}
     collapsible-card > div{
       padding: 10px;
@@ -43,8 +35,6 @@ template.innerHTML = `
   </action-bar>
 
   <div id="container">
-    <h1>Remote: <span id="remote-title"></span></h1>
-
     <field-list labels-pct="20">
       <field-edit type="text" label="Title" id="title"></field-edit>
       <field-edit type="text" label="API URL" id="url"></field-edit>
@@ -68,6 +58,7 @@ class Element extends HTMLElement {
   constructor() {
     super();
 
+    setPageTitle("Remote")
     this.attachShadow({ mode: 'open' })
         .adoptedStyleSheets = [stylesheets.global];
     this.shadowRoot.appendChild(template.content.cloneNode(true));
@@ -88,7 +79,7 @@ class Element extends HTMLElement {
   async refreshData(){
     let remote = this.remote = await api.get(`federation/remote/${this.remoteId}`)
 
-    this.shadowRoot.getElementById("remote-title").innerText = remote.title;
+    setPageTitle(`Remote: ${remote.title}`)
 
     this.shadowRoot.getElementById("title").setAttribute("value", remote.title);
     this.shadowRoot.getElementById("url").setAttribute("value", remote.url);

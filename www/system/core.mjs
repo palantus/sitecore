@@ -269,6 +269,7 @@ export function getApiConfig() { return apiConfig }
 export function getPageTitle() { return sc.getPageTitle() }
 export function setPageTitle(title) {
   sc.state.title = title;
+  window.history.replaceState(sc.state, null, window.location.href);
   sc.setWindowTitle();
   fire("page-title-changed", title);
 }
