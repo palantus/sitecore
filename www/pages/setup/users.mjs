@@ -9,6 +9,7 @@ import "../../components/field.mjs"
 import {showDialog} from "../../components/dialog.mjs"
 import {on, off, fire} from "../../system/events.mjs"
 import {goto, stylesheets} from "../../system/core.mjs"
+import "../../components/data-table.mjs"
 
 const template = document.createElement('template');
 template.innerHTML = `
@@ -21,9 +22,6 @@ template.innerHTML = `
     table{
       width: 100%;
       margin-top: 5px;
-    }
-    table thead tr{
-      border: 1px solid gray;
     }
 
     table thead th:nth-child(1){width: 100px}
@@ -40,7 +38,7 @@ template.innerHTML = `
   <div id="container">
     <label for="showinactive">Show inactive</label>
     <input type="checkbox" id="showinactive"></input>
-    <table>
+    <data-table><table>
         <thead>
             <tr>
               <th>Id</th>
@@ -51,7 +49,7 @@ template.innerHTML = `
         </thead>
         <tbody>
         </tbody>
-    </table>
+    </table></data-table>
 
     <dialog-component title="New User" id="newuser-dialog">
       <field-component label="User id"><input id="newuser-id"></input></field-component>

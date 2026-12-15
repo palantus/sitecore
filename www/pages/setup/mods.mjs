@@ -9,6 +9,7 @@ import Toast from "../../components/toast.mjs"
 import {on, off} from "../../system/events.mjs"
 import {goto, stylesheets, setPageTitle} from "../../system/core.mjs"
 import { confirmDialog } from "../../components/dialog.mjs"
+import "../../components/data-table.mjs"
 import { restartServer } from "./setup.mjs"
 
 const template = document.createElement('template');
@@ -19,9 +20,6 @@ template.innerHTML = `
     }
     table{
       margin-top: 5px;
-    }
-    table thead tr{
-      border: 1px solid gray;
     }
 
     table thead th:nth-child(1){width: 100px}
@@ -37,7 +35,7 @@ template.innerHTML = `
   </action-bar>
 
   <div id="container">
-    <table>
+    <data-table><table>
         <thead>
             <tr>
               <th>Id</th>
@@ -49,7 +47,7 @@ template.innerHTML = `
         </thead>
         <tbody id="mods" class="container">
         </tbody>
-    </table>
+    </table></data-table>
 
     <p>Note: Enabling/disabling mods only has an effect after the server is restarted.</p>
   </div>

@@ -5,10 +5,9 @@ data-table {
   overflow-x: auto;
 }
 
-data-table > table {
-  width: 100%;
-  min-width: 300px;
-  border-collapse: collapse;
+/* Keep page-sticky headers anchored to the page scrollport. */
+data-table[sticky-header] {
+  overflow-x: visible;
 }
 
 data-table > table > thead > tr {
@@ -18,7 +17,7 @@ data-table > table > thead > tr {
 data-table > table > thead > tr > th {
   padding: 9px 12px 9px 8px;
   color: var(--text-secondary);
-  background: rgba(255, 255, 255, .035);
+  background: var(--surface-raised, #1b2023);
   border-bottom: 1px solid var(--border-subtle);
   font-size: .8rem;
   font-weight: 600;

@@ -7,6 +7,7 @@ import { stylesheets } from "../../system/core.mjs"
 import "../../components/action-bar.mjs"
 import "../../components/action-bar-item.mjs"
 import { confirmDialog } from "../../components/dialog.mjs"
+import "../../components/data-table.mjs"
 
 const template = document.createElement('template');
 template.innerHTML = `
@@ -17,9 +18,6 @@ template.innerHTML = `
     }
     table{
       width: 100%;
-    }
-    table thead tr{
-      border-bottom: 1px solid gray;
     }
 
     table thead th:nth-child(1){min-width: 150px !important;}
@@ -36,7 +34,7 @@ template.innerHTML = `
     </select>
     <br><br>
 
-    <table>
+    <data-table><table>
         <thead>
             <tr>
               <th>Timestamp</th>
@@ -46,7 +44,7 @@ template.innerHTML = `
         </thead>
         <tbody id="log">
         </tbody>
-    </table>
+    </table></data-table>
   </div>
 `;
 

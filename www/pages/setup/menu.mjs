@@ -11,6 +11,7 @@ import { showDialog, confirmDialog } from "../../components/dialog.mjs";
 import { saveFileJSON } from "../../libs/file.mjs"
 import { siteTitle, stylesheets, setPageTitle } from "../../system/core.mjs"
 import { alertDialog } from "../../components/dialog.mjs"
+import "../../components/data-table.mjs"
 
 const template = document.createElement('template');
 template.innerHTML = `
@@ -21,9 +22,7 @@ template.innerHTML = `
     table{
       margin-top: 5px;
     }
-    table thead tr{
-      border: 1px solid gray;
-    }
+
     table tbody td, table thead th {
       padding-right: 8px;
     }
@@ -41,7 +40,7 @@ template.innerHTML = `
 
   <div id="container">
     <p>Tip: Delete a custom item by setting its position or title to empty.</p>
-    <table>
+    <data-table><table>
         <thead>
             <tr>
               <th>Position</th>
@@ -57,7 +56,7 @@ template.innerHTML = `
         </thead>
         <tbody id="mods" class="container">
         </tbody>
-    </table>
+    </table></data-table>
   </div>
 
   <dialog-component title="New menu item" id="new-dialog">

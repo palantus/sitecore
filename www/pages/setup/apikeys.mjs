@@ -4,6 +4,7 @@ import api from "../../system/api.mjs"
 import {getUser} from "../../system/user.mjs"
 import "../../components/action-bar.mjs"
 import "../../components/action-bar-item.mjs"
+import "../../components/data-table.mjs"
 import "../../components/field-ref.mjs"
 import "../../components/field.mjs"
 import {showDialog, promptDialog, confirmDialog} from "../../components/dialog.mjs"
@@ -23,9 +24,6 @@ template.innerHTML = `
       width: 100%;
       margin-top: 5px;
     }
-    table thead tr{
-      border: 1px solid gray;
-    }
 
     table thead th:nth-child(1){width: 200px}
     table thead th:nth-child(2){width: 100px}
@@ -39,7 +37,7 @@ template.innerHTML = `
   </action-bar>
 
   <div id="container">
-    <table>
+    <data-table><table>
         <thead>
             <tr>
               <th>Name</th>
@@ -52,7 +50,7 @@ template.innerHTML = `
         </thead>
         <tbody>
         </tbody>
-    </table>
+    </table></data-table>
 
     <dialog-component title="New API Key" id="newkey-dialog">
       <field-component label="Name"><input id="newkey-name"></input></field-component>

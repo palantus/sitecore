@@ -7,6 +7,7 @@ import { alertDialog, confirmDialog } from "../../components/dialog.mjs"
 import Toast from "../../components/toast.mjs"
 import "../../components/action-bar.mjs"
 import "../../components/action-bar-item.mjs"
+import "../../components/data-table.mjs"
 import { stylesheets } from "../../system/core.mjs"
 
 const template = document.createElement('template');
@@ -57,7 +58,7 @@ template.innerHTML = `
       <div id="loading">
         <h3>Loading available modules from GitHub.com...</h3>
       </div>
-      <table id="modstab" class="hidden">
+      <data-table><table id="modstab" class="hidden">
         <thead>
           <tr>
             <th>Id</th>
@@ -67,7 +68,7 @@ template.innerHTML = `
         </thead>
         <tbody id="mods">
         </tbody>
-      </table>
+      </table></data-table>
     </div>
 
     <div id="right">

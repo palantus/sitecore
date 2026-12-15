@@ -4,6 +4,7 @@ import api from "../../system/api.mjs"
 import {on, off} from "../../system/events.mjs"
 import "../../components/field-ref.mjs"
 import { alertDialog } from "../../components/dialog.mjs"
+import "../../components/data-table.mjs"
 import { stylesheets, setPageTitle } from "../../system/core.mjs"
 
 const template = document.createElement('template');
@@ -12,9 +13,6 @@ template.innerHTML = `
     #container{
         padding: 10px;
     }
-    table thead tr{
-      border: 1px solid gray;
-    }
 
   </style>
 
@@ -22,7 +20,7 @@ template.innerHTML = `
     <p>Jobs can be added to the folder "jobs" in your storage folder or as a file (if files mod is installed) with tag "system-job".</p>
     <p>Please remember to be VERY careful when running a file that you do not own and/or control.</p>
 
-    <table>
+    <data-table><table>
         <thead>
             <tr>
               <th>Name</th>
@@ -33,7 +31,7 @@ template.innerHTML = `
         </thead>
         <tbody>
         </tbody>
-    </table>
+    </table></data-table>
   </div>
 `;
 

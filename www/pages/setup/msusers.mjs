@@ -9,6 +9,7 @@ import "../../components/field.mjs"
 import {showDialog} from "../../components/dialog.mjs"
 import {on, off, fire} from "../../system/events.mjs"
 import { stylesheets } from "../../system/core.mjs"
+import "../../components/data-table.mjs"
 
 const template = document.createElement('template');
 template.innerHTML = `
@@ -21,11 +22,6 @@ template.innerHTML = `
     table{
       width: 100%;
       margin-top: 5px;
-      box-shadow: 0px 0px 10px gray;
-      border: 1px solid gray;
-    }
-    table thead tr{
-      border: 1px solid gray;
     }
 
     table thead th:nth-child(1){width: 250px}
@@ -39,7 +35,7 @@ template.innerHTML = `
   </action-bar>
 
   <div id="container">
-    <table>
+    <data-table><table>
         <thead>
             <tr>
               <th>Email</th>
@@ -51,7 +47,7 @@ template.innerHTML = `
         </thead>
         <tbody>
         </tbody>
-    </table>
+    </table></data-table>
 
     <dialog-component title="New Microsoft User" id="newuser-dialog">
       <field-component label="User email"><input id="newuser-email"></input></field-component>
