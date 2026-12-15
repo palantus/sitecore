@@ -80,10 +80,11 @@ class SiteCore {
   }
 
   async loadStylesheets() {
-    let [globalCSS, coreCSS, searchresultsCSS] = await Promise.all([
+    let [globalCSS, coreCSS, searchresultsCSS, tablesCSS] = await Promise.all([
       new Promise(r => fetch(`${config.site}/css/global.css`).then(res => res.text().then(r))),
       new Promise(r => fetch(`${config.site}/css/core.css`).then(res => res.text().then(r))),
-      new Promise(r => fetch(`${config.site}/css/searchresults.css`).then(res => res.text().then(r)))
+      new Promise(r => fetch(`${config.site}/css/searchresults.css`).then(res => res.text().then(r))),
+      new Promise(r => fetch(`${config.site}/css/tables.css`).then(res => res.text().then(r)))
     ])
 
     let global = new CSSStyleSheet();
@@ -92,8 +93,10 @@ class SiteCore {
     core.replaceSync(coreCSS)
     let searchresults = new CSSStyleSheet();
     searchresults.replaceSync(searchresultsCSS)
+    let tables = new CSSStyleSheet();
+    tables.replaceSync(tablesCSS)
 
-    stylesheets = { global, core, searchresults };
+    stylesheets = { global, core, searchresults, tables };
   }
 
   async backTo(state) {
