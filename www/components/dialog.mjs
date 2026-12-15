@@ -15,55 +15,86 @@ template.innerHTML = `
       right: 0px;
       width: 100%;
       height: 100%;
-      background: rgba(0, 0, 0, 0.55);
+      background: rgba(5, 7, 9, 0.56);
+      backdrop-filter: blur(4px);
       z-index: 15;
       overflow: hidden;
     }
     #dialog{
       position: absolute;
       right: 0px;
-      width: min(400px, 100% - 20px);
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto auto;
+      width: min(440px, 100%);
       height: 100%;
-      background: rgba(0, 0, 0, 0.8);
-      border-left: 1px solid var(--contrast-color-muted);
-      box-shadow: -5px 0px 25px #555;
-      padding: 10px;
-      overflow: auto;
-      padding-bottom: 75px;
+      background: linear-gradient(155deg, rgba(29, 34, 38, .98), rgba(16, 19, 21, .98));
+      border: 1px solid rgba(255, 255, 255, .1);
+      border-radius: 15px 0 0 15px;
+      box-shadow: -18px 0 52px rgba(0, 0, 0, .48);
+      padding: 24px 22px 22px;
+      overflow: hidden;
+      transform: translateX(20px);
+      transition: transform 200ms ease;
     }
-    #dialog::after{
+    #dialog::before{
       content: "";
       top: 0;
       left: 0;
       position: absolute;
-      z-index: -2;
-      backdrop-filter: blur(5px);
-      background-size: cover;
-      height: 100%;
+      z-index: 1;
+      height: 2px;
       width: 100%;
+      background: linear-gradient(90deg, var(--accent-color), rgba(216, 58, 67, 0));
+      pointer-events: none;
     }
     #buttons{
       text-align: right;
-      position: absolute;
-      bottom: 100px;
-      right: 10px;
+      grid-row: 4;
+      display: flex;
+      justify-content: flex-end;
+      gap: 9px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
     }
     #title{
-      border-bottom: 1px solid gray;
-      margin-top: 0px;
-      padding-bottom: 10px;
+      margin: 0 0 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
       user-select: none;
     }
+    #slot-container{
+      grid-row: 2;
+      min-height: 0;
+      overflow-y: auto;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
     #validateResult{
-      color: red;
-      /*text-align: right;*/
-      /*position: fixed;*/
-      /*bottom: 50px;*/
-      /*right: 10px;*/
-      /*font-size: 110%;*/
-      margin-top: 10px;
-      border-top: 1px solid var(--contrast-color-muted);
-      padding-top: 5px;
+      grid-row: 3;
+      margin-top: 14px;
+      padding: 10px 12px;
+      border: 1px solid rgba(216, 58, 67, .35);
+      border-radius: var(--radius-sm);
+      color: #ff9a9f;
+      background: rgba(216, 58, 67, .1);
+    }
+    #ok{
+      border-color: var(--accent-color);
+      color: #fff;
+      background: var(--accent-color);
+    }
+    #ok:hover:not([disabled]){
+      border-color: #e8535c;
+      background: #e8535c;
+    }
+    #cancel{
+      background: rgba(255, 255, 255, .04);
     }
     :host, :host(dialog-component:not(.open)){
       pointer-events: none;
@@ -83,23 +114,18 @@ template.innerHTML = `
       transition: opacity 200ms;
     }
     
-    :host(dialog-component.open) #dialog {
-      /*animation: slide 0.3s forwards;*/
+    :host(dialog-component.open) #dialog{
+      transform: translateX(0);
     }
-    :host(dialog-component:not(.open)) #dialog {
-      animation: slideback 0.3s forwards;
+    @media (max-width: 520px){
+      #dialog{
+        width: 100%;
+        padding: 20px 18px 18px;
+        border-radius: 0;
+      }
     }
-    @keyframes slide {
-        0% { right: -500px; }
-        100% { right: 0; }
-    }
-    @keyframes slideback {
-        0% { right: 0px; }
-        100% { right: -500px; }
-    }
-    #slot-container{
-      overflow-y: auto;
-      max-height: calc(100% - 150px);
+    @media (prefers-reduced-motion: reduce){
+      #container, #dialog{ transition-duration: .01ms !important; }
     }
     .hidden{display: none;}
   </style>
