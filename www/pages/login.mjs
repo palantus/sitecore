@@ -10,13 +10,9 @@ const template = document.createElement('template');
 template.innerHTML = `
     <style>
       #container{
-        width: min(100% - 32px, 560px);
-        margin: clamp(24px, 8vh, 80px) auto;
-        padding: 32px;
-        border: 1px solid rgba(255,255,255,.09);
-        border-radius: 16px;
-        background: linear-gradient(145deg, rgba(28,33,36,.98), rgba(20,24,27,.98));
-        box-shadow: 0 18px 48px rgba(0,0,0,.24);
+        width: min(100% - 48px, 600px);
+        margin: 24px;
+        padding: 0;
       }
       h1 { margin-bottom: 10px; }
       #container > div { color: var(--text-secondary); }
@@ -26,7 +22,7 @@ template.innerHTML = `
         justify-content: center;
         gap: 10px;
         width: 100%;
-        min-height: 42px;
+        min-height: 38px;
         padding: 8px 12px;
         color: #f3f5f6;
         background: #1b2023;
@@ -46,27 +42,38 @@ template.innerHTML = `
       .ms-mark span:nth-child(4) { background: #ffb900; }
       #flex{
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
         align-items: start;
-        gap: 16px;
+        gap: 32px;
         margin-top: 20px;
       }
-      #flex div{
-        min-width: 0;
-        padding: 18px;
-        border: 1px solid rgba(255,255,255,.08);
-        border-radius: 11px;
-        background: rgba(255,255,255,.025);
-      }
+      #flex > div{ min-width: 0; }
       #flex > div > h3 { margin-bottom: 14px; font-size: 15px; text-decoration: none; }
       #mssignin{display: none;}
       #userpass input{
+        display: block;
         width: 100%;
         margin-bottom: 10px;
       }
-      #userpass button { margin: 4px 5px 0 0; }
+      #userpass button {
+        margin: 0 8px 0 0;
+        padding: 8px 11px;
+        white-space: nowrap;
+      }
       #login-btn { background: var(--accent-color); border-color: var(--accent-color); }
+      #reset-pw-btn { background: transparent; }
       .hidden{display: none;}
+      @media (max-width: 640px){
+        #container{
+          width: calc(100% - 24px);
+          margin: 12px;
+          padding: 0;
+        }
+        #flex{ grid-template-columns: 1fr; gap: 12px; }
+      }
+      @media (max-width: 420px){
+        #userpass button{ padding: 8px 9px; font-size: 13px; }
+      }
     </style>
     <div id="container">
 
@@ -83,9 +90,8 @@ template.innerHTML = `
           <div id="userpass">
             <h3>Username / password:</h3>
             <form>
-              <input id="username" name="username" placeholder="Username"><br>
+              <input id="username" name="username" placeholder="Username">
               <input type="password" name="password" placeholder="Password" id="password">
-              <br>
               <button class="styled" id="login-btn">Sign in</button>
               <button class="styled" id="reset-pw-btn">Reset password</button>
             </form>
