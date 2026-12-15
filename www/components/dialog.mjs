@@ -7,7 +7,7 @@ const template = document.createElement('template');
 template.innerHTML = `
   <style>
     :host{
-      z-index: 15;
+      z-index: 1000;
     }
     #container{
       position: relative;
