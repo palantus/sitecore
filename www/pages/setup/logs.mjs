@@ -30,7 +30,7 @@ template.innerHTML = `
 
   <div id="container">
     <label for="logselect">Area: </label>
-    <select id="logselect" value="vsts-work-items">
+    <select id="logselect">
     </select>
     <br><br>
 

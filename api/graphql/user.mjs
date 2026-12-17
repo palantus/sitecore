@@ -34,7 +34,6 @@ export const UserType = new GraphQLObjectType({
       isDeveloper: { type: GraphQLNonNull(GraphQLBoolean), resolve: u => u.tags.includes("developer") },
       isTester: { type: GraphQLNonNull(GraphQLBoolean), resolve: u => u.tags.includes("tester") },
       forumName: { type: GraphQLString },
-      vstsUserId: { type: GraphQLString },
       email: { type: GraphQLString },
       home: { type: GraphQLString, resolve: u => u.setup.home||null },
       roles: {type: GraphQLNonNull(GraphQLList(GraphQLString))},
