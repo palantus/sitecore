@@ -204,18 +204,6 @@ export default (app) => {
     res.json(true);
   });
 
-  msRoute.patch('/:email', function (req, res, next) {
-    if(!validateAccess(req, res, {permission: "user.edit"})) return;
-    if(!req.params.email) throw "email is required"
-    let msUser = MSUser.lookup(sanitize(req.params.email))
-    if(!msUser) throw "Unknown user"
-    if(typeof req.body.vsts == "boolean") {
-      if(req.body.vsts) msUser.tag("vsts")
-      else msUser.removeTag("vsts")
-    }
-    res.json(true);
-  });
-  
   msRoute.delete('/:email', (req, res) => {
     if(!req.params.email) throw "email is required"
     let msUser = MSUser.lookup(sanitize(req.params.email))

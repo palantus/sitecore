@@ -20,7 +20,6 @@ export const MSUserType = new GraphQLObjectType({
       name: { type: GraphQLString },
       email: { type: GraphQLNonNull(GraphQLString) },
       user: { type: UserType, resolve: ms => User.from(ms.related.user) },
-      vsts: { type: GraphQLNonNull(GraphQLBoolean), resolve: u => u.tags.includes("vsts") },
     })
   })
 

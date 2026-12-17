@@ -27,7 +27,6 @@ template.innerHTML = `
     table thead th:nth-child(1){width: 250px}
     table thead th:nth-child(2){width: 250px}
     table thead th:nth-child(3){width: 350px}
-    table thead th:nth-child(4){width: 150px}
   </style>  
 
   <action-bar>
@@ -42,7 +41,6 @@ template.innerHTML = `
               <th>Name</th>
               <th>Id</th>
               <th>Mapped user</th>
-              <th>VSTS</th>
             </tr>
         </thead>
         <tbody>
@@ -93,7 +91,7 @@ class Element extends HTMLElement {
   }
 
   async refreshData(){    
-    let msUsers = (await api.query(`{msUsers{id, email, name, user{id, name}, vsts}}`)).msUsers
+    let msUsers = (await api.query(`{msUsers{id, email, name, user{id, name}}}`)).msUsers
 
     this.shadowRoot.querySelector('table tbody').innerHTML = msUsers.map(user => `
             <tr class="result">
@@ -101,7 +99,6 @@ class Element extends HTMLElement {
               <td>${user.name||""}</td>
               <td>${user.id||""}</td>
               <td><field-ref ref="/setup/users/${user.user?.id}"/>${user.user?.id||""}</field-ref></td>
-              <td><field-edit type="checkbox" field="vsts" label="Enable" patch="msuser/${user.email}" value="${user.vsts}"></field-edit></td>
             </tr>
     `).join("")
   }

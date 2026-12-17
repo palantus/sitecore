@@ -109,7 +109,7 @@ class Element extends HTMLElement {
   }
 
   async refreshData(){
-    let user = (await api.query(`{me {id, name, email, passwordSet, msUsers{email, vsts}, roles, active, home}}`)).me
+    let user = (await api.query(`{me {id, name, email, passwordSet, msUsers{email}, roles, active, home}}`)).me
     if(!user){alertDialog("could not retrive user"); return;}
 
     this.shadowRoot.getElementById("name").setAttribute("value", user.name);

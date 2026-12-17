@@ -171,7 +171,7 @@ class Element extends HTMLElement {
   async refreshData(){
     let id = this.userId;
 
-    let user = (await api.query(`{user(id:"${id}") {id, name, email, passwordSet, msUsers{email, vsts}, roles, active, note}}`)).user
+    let user = (await api.query(`{user(id:"${id}") {id, name, email, passwordSet, msUsers{email}, roles, active, note}}`)).user
     if(!user){alertDialog(`Could not retrive user ${id}. Maybe you don't have permission to view this user.`); return;}
 
     let me = await getUser()
@@ -186,7 +186,7 @@ class Element extends HTMLElement {
     this.shadowRoot.getElementById("note").setAttribute("value", user.note||"");
     
     if(isAdmin || isShowingMe){
-      this.shadowRoot.getElementById("msusers").innerHTML = user.msUsers.map(u => u.vsts ? `${u.email} (vsts)` : u.email).join("<br/>") || "- None -"
+      this.shadowRoot.getElementById("msusers").innerHTML = user.msUsers.map(u => u.email).join("<br/>") || "- None -"
       this.shadowRoot.getElementById("ms-container").classList.toggle("hidden", false);
     } else {
       this.shadowRoot.getElementById("ms-container").classList.toggle("hidden", true);

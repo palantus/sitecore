@@ -213,10 +213,6 @@ paths:
   /msuser/{email}:
     parameters:
       - {in: path, name: email, required: true, schema: {type: string}}
-    patch:
-      tags: [Users]
-      responses:
-        '200': {description: Updated}
     delete:
       tags: [Users]
       responses:
